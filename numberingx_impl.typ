@@ -219,7 +219,7 @@
 /// Format a number using a given style descriptor.
 #let format-one(desc, n) = {
   assert(type(n) == int, message: "only integer can be formatted")
-  let fallback() = format-one(get-descriptor(desc.fallback), n)
+  let fallback() = format-one(get-descriptor(desc.fallback, builtin-styles), n)
 
   let m = if desc.negative != none { calc.abs(n) } else { n }
   if m < desc.min or m > desc.max { return fallback() }
